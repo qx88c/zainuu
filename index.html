@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b2028">
 <title>For Zainu ♡</title>
 
 <style>
@@ -11,7 +12,9 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -66,6 +69,7 @@ nav a {
 
 .hero p {
   font: clamp(10px, 1.4vw, 17px) Georgia, serif;
+  line-height: 1.5;
 }
 
 .hero a {
@@ -78,6 +82,12 @@ nav a {
   color: white;
   text-decoration: none;
   font-size: 14px;
+  cursor: pointer;
+}
+
+.hero a:hover {
+  background: #bd3b49;
+  transform: translateY(-2px);
 }
 
 .letter-area {
@@ -86,6 +96,7 @@ nav a {
     repeating-linear-gradient(0deg, transparent 0 14px, #ffffff0b 14px 16px),
     repeating-linear-gradient(90deg, transparent 0 14px, #ffffff0b 14px 16px);
   padding: 25px 3%;
+  scroll-margin-top: 15px;
 }
 
 .paper {
@@ -95,6 +106,7 @@ nav a {
   background: #f9dfbd;
   border: 5px solid #bd705c;
   box-shadow: inset 0 0 0 3px #eab18a;
+  transform-origin: top center;
 }
 
 .letter {
@@ -109,20 +121,109 @@ nav a {
   margin: 0 0 22px;
 }
 
-@media(max-width: 600px) {
-  nav { height: 45px; }
-  .hero { top: 22%; width: 53%; }
-  .hero h1 { font-size: clamp(22px, 6vw, 35px); }
-  .hero p { font-size: 9px; line-height: 1.5; }
-  .hero a { padding: 8px 12px; font-size: 10px; }
-  .letter-area { padding: 12px 2%; }
-  .paper { padding: 9px; border-width: 3px; }
-  .letter { padding: 20px 12px; font-size: 11px; line-height: 1.8; }
-  .letter p { margin-bottom: 16px; }
+/* LETTER OPENING ANIMATION */
+
+.paper.opening {
+  animation: letterUnfold 1.1s ease-out both;
 }
 
+@keyframes letterUnfold {
+  0% {
+    opacity: 0.65;
+    transform: perspective(900px) rotateX(-9deg) scaleY(0.94);
+  }
+
+  60% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(2deg) scaleY(1.01);
+  }
+
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0) scaleY(1);
+  }
+}
+
+.paper.opening .letter p {
+  animation: wordsAppear 0.8s ease both;
+}
+
+.paper.opening .letter p:nth-child(2) { animation-delay: 0.12s; }
+.paper.opening .letter p:nth-child(3) { animation-delay: 0.22s; }
+.paper.opening .letter p:nth-child(4) { animation-delay: 0.32s; }
+.paper.opening .letter p:nth-child(5) { animation-delay: 0.42s; }
+.paper.opening .letter p:nth-child(6) { animation-delay: 0.52s; }
+.paper.opening .letter p:nth-child(7) { animation-delay: 0.62s; }
+
+@keyframes wordsAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE DESIGN */
+
+@media(max-width: 600px) {
+  nav {
+    height: 45px;
+  }
+
+  .hero {
+    top: 22%;
+    width: 53%;
+  }
+
+  .hero h1 {
+    font-size: clamp(22px, 6vw, 35px);
+  }
+
+  .hero p {
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  .hero a {
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+
+  .letter-area {
+    padding: 12px 2%;
+  }
+
+  .paper {
+    padding: 9px;
+    border-width: 3px;
+  }
+
+  .letter {
+    padding: 20px 12px;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .letter p {
+    margin-bottom: 16px;
+  }
+}
+
+/* ACCESSIBILITY */
+
 @media(prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  .paper.opening,
+  .paper.opening .letter p {
+    animation: none;
+  }
 }
 </style>
 </head>
@@ -135,23 +236,38 @@ nav a {
 </nav>
 
 <section class="scene" id="home">
-  <img src="bedroom.png" alt="Cozy bedroom with a sleeping white cat, tulips, hot chocolate and Doha skyline">
+
+  <img
+    src="bedroom.png"
+    alt="Cozy bedroom with a sleeping white cat, tulips, hot chocolate and Doha skyline"
+  >
 
   <div class="hero">
     <h1>a little note<br>for you ♡</h1>
-    <p>for all the little things, and all the ways you make life softer.</p>
-    <a href="#letter">open my letter ♡</a>
+
+    <p>
+      for all the little things, and all the ways you make life softer.
+    </p>
+
+    <a href="#letter" id="openLetter">
+      open my letter ♡
+    </a>
   </div>
+
 </section>
 
 <section class="letter-area" id="letter">
-  <div class="paper">
+
+  <div class="paper" id="paper">
     <div class="letter" id="letterText"></div>
   </div>
+
 </section>
 
 <script>
+
 const paragraphs = [
+
 `ionno how to start but genuinely im so so grateful for uuu. i hope u know how much happiness u bring into my life, ur chotu chotu si yapaypayap, ur wuiuwiwuw, ur nose scrunches, ur cutu se smile, ur little expressions and all those tiny things that make u`,
 
 `i wish u could see urself through my eyes and see how perfect and gorjus u are, and how precious u are to me i wish u could see how much i adore every little thing about u and how even the smallest things u do end up making my day`,
@@ -165,6 +281,7 @@ const paragraphs = [
 `happy birthdayyyyy my cutuu`,
 
 `i love youuu zainuuu my cutuuu siii wifeyy`
+
 ];
 
 const letter = document.getElementById("letterText");
@@ -174,6 +291,31 @@ paragraphs.forEach(text => {
   p.textContent = text;
   letter.appendChild(p);
 });
+
+// Letter opening interaction
+
+const openButton = document.getElementById("openLetter");
+const paper = document.getElementById("paper");
+
+openButton.addEventListener("click", function(event) {
+
+  event.preventDefault();
+
+  paper.classList.remove("opening");
+
+  void paper.offsetWidth;
+
+  paper.classList.add("opening");
+
+  document.getElementById("letter").scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
+    block: "start"
+  });
+
+});
+
 </script>
 
 </body>
