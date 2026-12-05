@@ -1,4 +1,180 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#704638"><title>For Zainu</title><link rel="stylesheet" href="style.css"></head><body>
-<div class="petal-layer" id="petals" aria-hidden="true"></div><header class="topbar"><a href="#home">for zainu</a><nav><a href="#letter">a letter</a></nav></header>
-<main><section class="hero" id="home"><div class="room"><div class="window" aria-label="Night view of Doha Corniche"><span class="moon">☾</span><div class="skyline"><i style="--h:34%"></i><i style="--h:56%"></i><i style="--h:76%"></i><i style="--h:48%"></i><i style="--h:88%"></i><i style="--h:64%"></i><i style="--h:42%"></i><i style="--h:72%"></i><i style="--h:52%"></i><i style="--h:94%"></i><i style="--h:60%"></i><i style="--h:38%"></i></div><div class="water">﹏ ✧ ﹏ ✧ ﹏</div><div class="cross vertical"></div><div class="cross horizontal"></div></div><div class="curtain"></div><div class="lamp"><span></span><i></i><b></b></div><div class="bed"><div class="pillow"></div><div class="blanket"></div><div class="cat"><i class="ear one"></i><i class="ear two"></i><b class="body"></b><b class="head"></b><span>﹏</span><i class="tail"></i></div></div><div class="side-table"><div class="tulips">🌷 🌷 🌷</div></div><div class="coffee-table"><div class="mug"><b>♥</b><small>hot chocolate</small></div><div class="mug espresso"><b>♥</b><small>espresso</small></div></div><div class="hero-copy"><h1>a little note<br>for you</h1><p>for all the little things, and all the ways you make life softer.</p><a class="open-button" href="#letter">open my letter</a></div></div></section>
-<section class="letter-section" id="letter"><article class="letter-paper"><div class="letter-content" id="letterContent"></div></article></section></main><script src="script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Zainu ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #703c37;
+  color: #fff0dc;
+  font-family: Georgia, serif;
+}
+
+nav {
+  height: 54px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  background: #4b2528;
+  border-bottom: 2px solid #b47a69;
+}
+
+nav a {
+  color: #ffe9d4;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+}
+
+.scene img {
+  width: 100%;
+  display: block;
+}
+
+.hero {
+  position: absolute;
+  top: 27%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48%;
+  text-align: center;
+  line-height: normal;
+  color: #fff0dc;
+  text-shadow: 0 3px 5px #59312b;
+}
+
+.hero h1 {
+  font: clamp(30px, 5vw, 66px)/1.05 'DM Serif Display', serif;
+  margin: 0 0 12px;
+}
+
+.hero p {
+  font: clamp(10px, 1.4vw, 17px) Georgia, serif;
+}
+
+.hero a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 23px;
+  background: #a42d3c;
+  border: 2px solid #f5c7a7;
+  box-shadow: 4px 4px #51272b;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.letter-area {
+  background-color: #71353a;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 14px, #ffffff0b 14px 16px),
+    repeating-linear-gradient(90deg, transparent 0 14px, #ffffff0b 14px 16px);
+  padding: 25px 3%;
+}
+
+.paper {
+  max-width: 1150px;
+  margin: auto;
+  padding: 20px;
+  background: #f9dfbd;
+  border: 5px solid #bd705c;
+  box-shadow: inset 0 0 0 3px #eab18a;
+}
+
+.letter {
+  padding: 35px clamp(15px, 6vw, 75px);
+  border: 2px dashed #c98469;
+  color: #54332c;
+  font: clamp(12px, 1.3vw, 16px)/1.9 'Libre Baskerville', Georgia, serif;
+  text-align: center;
+}
+
+.letter p {
+  margin: 0 0 22px;
+}
+
+@media(max-width: 600px) {
+  nav { height: 45px; }
+  .hero { top: 22%; width: 53%; }
+  .hero h1 { font-size: clamp(22px, 6vw, 35px); }
+  .hero p { font-size: 9px; line-height: 1.5; }
+  .hero a { padding: 8px 12px; font-size: 10px; }
+  .letter-area { padding: 12px 2%; }
+  .paper { padding: 9px; border-width: 3px; }
+  .letter { padding: 20px 12px; font-size: 11px; line-height: 1.8; }
+  .letter p { margin-bottom: 16px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home">for zainu ♡</a>
+  <a href="#letter">a letter</a>
+</nav>
+
+<section class="scene" id="home">
+  <img src="bedroom.png" alt="Cozy bedroom with a sleeping white cat, tulips, hot chocolate and Doha skyline">
+
+  <div class="hero">
+    <h1>a little note<br>for you ♡</h1>
+    <p>for all the little things, and all the ways you make life softer.</p>
+    <a href="#letter">open my letter ♡</a>
+  </div>
+</section>
+
+<section class="letter-area" id="letter">
+  <div class="paper">
+    <div class="letter" id="letterText"></div>
+  </div>
+</section>
+
+<script>
+const paragraphs = [
+`ionno how to start but genuinely im so so grateful for uuu. i hope u know how much happiness u bring into my life, ur chotu chotu si yapaypayap, ur wuiuwiwuw, ur nose scrunches, ur cutu se smile, ur little expressions and all those tiny things that make u`,
+
+`i wish u could see urself through my eyes and see how perfect and gorjus u are, and how precious u are to me i wish u could see how much i adore every little thing about u and how even the smallest things u do end up making my day`,
+
+`i dua kro ki we are always happy and gujgigjg and get to celebrate ur birthdays zindagi bhar, inshallah i wanna see u achieve all the things u dream of, see u happy and proud of urself, and be there for all ur little and big milestones Allah tujhe un sab cheezon se durr rkhe which take away that cutu si pyari smile off ur pretty face may Allah always protect ur heart, give u endless sukoon and khair, and bless u with more happiness than u could ever imagine`,
+
+`i hope 19 treats u so so well, meri zainuuuu i hope u get all the love, happiness and little surprises u deserve and i hope u never forget how loved, appreciated and precious u are and how much i care and adore for u and i hope w stay just just like how we are rn we stay zindagi bhar`,
+
+`thankuu for existing, thankuu for being YOUUU and thankuu for being my favourite person to yap with`,
+
+`happy birthdayyyyy my cutuu`,
+
+`i love youuu zainuuu my cutuuu siii wifeyy`
+];
+
+const letter = document.getElementById("letterText");
+
+paragraphs.forEach(text => {
+  const p = document.createElement("p");
+  p.textContent = text;
+  letter.appendChild(p);
+});
+</script>
+
+</body>
+</html>
